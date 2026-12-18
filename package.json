@@ -1,0 +1,13 @@
+{
+  "name": "job-scanner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Paste a job ad, see the red flags. Rules-based, runs in the browser.",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "playwright test",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": { "@playwright/test": "1.65.1", "wrangler": "4.169.1" }
+}

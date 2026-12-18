@@ -1,0 +1,6 @@
+// Static site, no server code: everything runs in the visitor's browser.
+{
+  "name": "job-scanner",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "./site", "html_handling": "auto-trailing-slash" }
+}

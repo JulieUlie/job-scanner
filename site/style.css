@@ -1,0 +1,135 @@
+:root {
+  --bg: #f3f4f1; --surface: #fff; --ink: #1c211f; --muted: #59605c; --line: #dcdfd9; --line-strong: #c4c9c2;
+  --accent: #1b4f5a; --accent-ink: #fff;
+  --ok: #277310; --ok-soft: #e5f0de; --info: #3d5a80; --info-soft: #e5ecf5;
+  --warn: #8a5a00; --warn-soft: #fbefd5; --flag: #a3301f; --flag-soft: #f8e4e0; --skip: #8a908c;
+  --band: var(--accent);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161a19; --surface: #1f2423; --ink: #e8ebe7; --muted: #a3aaa5; --line: #313836; --line-strong: #444c49;
+    --accent: #86b9c3; --accent-ink: #10292e;
+    --ok: #a3d673; --ok-soft: #26341d; --info: #9fbbe0; --info-soft: #222d3b;
+    --warn: #f2c45c; --warn-soft: #3a3020; --flag: #ff9c8c; --flag-soft: #42241f; --skip: #7d847f;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 "IBM Plex Sans", system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+button, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* header */
+.top { display: flex; align-items: center; justify-content: space-between; padding: .85rem 1.5rem; border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 2; }
+.brand { font-size: 20px; margin: 0; display: flex; align-items: center; gap: .6rem; }
+.logo { width: 28px; height: 28px; }
+.logo rect { fill: var(--accent); }
+.logo circle, .logo path { fill: none; stroke: var(--accent-ink); stroke-width: 3; stroke-linecap: round; }
+.lang { display: flex; border: 1px solid var(--line-strong); border-radius: 3px; overflow: hidden; }
+.lang button { background: none; border: 0; padding: .25rem .7rem; font-size: 14px; cursor: pointer; transition: background-color .15s, color .15s; }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+/* layout */
+.wrap { flex: 1; width: 100%; max-width: 80rem; margin: 0 auto; padding: 1.75rem 1.5rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2rem; align-items: start; }
+.lead { margin: 0 0 1.1rem; max-width: 36rem; }
+.label { display: block; font-weight: 600; font-size: 15px; margin-bottom: .35rem; }
+
+/* input with a read-through line */
+.field { position: relative; border: 1px solid var(--line-strong); border-radius: 3px; background: var(--surface); overflow: hidden; transition: border-color .2s; }
+.field:focus-within { border-color: var(--accent); }
+textarea { display: block; width: 100%; border: 0; background: transparent; padding: .75rem .85rem 1.9rem; resize: vertical; font-size: 16px; line-height: 1.5; min-height: 17rem; outline: none; }
+.wordcount { position: absolute; right: .7rem; bottom: .45rem; font: 500 13px "IBM Plex Mono", monospace; color: var(--muted); pointer-events: none; }
+.read-line { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--accent); opacity: 0; pointer-events: none; }
+.field.is-reading .read-line { animation: read 700ms var(--ease) forwards; }
+@keyframes read { 0% { opacity: .9; transform: translateY(0); } 85% { opacity: .9; } 100% { opacity: 0; transform: translateY(var(--h, 17rem)); } }
+
+.row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: .8rem; }
+.btn { background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); border-radius: 3px; padding: .5rem 1.2rem; font-weight: 600; cursor: pointer; transition: background-color .15s, box-shadow .15s; }
+.btn:hover { box-shadow: inset 0 -2px 0 rgba(0,0,0,.25); }
+.btn:active { box-shadow: inset 0 2px 0 rgba(0,0,0,.25); }
+.btn--line { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn--line:hover { background: var(--surface); box-shadow: none; }
+.examples { font-size: 15px; color: var(--muted); display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-top: .9rem; }
+#example-buttons { display: contents; }
+.chip { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 3px; padding: .2rem .6rem; font-size: 14px; cursor: pointer; transition: border-color .15s, color .15s; }
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.privacy { font-size: 14px; color: var(--muted); margin: .9rem 0 0; display: flex; gap: .4rem; align-items: center; }
+.privacy::before { content: ""; width: .55rem; height: .55rem; border: 2px solid var(--ok); border-radius: 50%; flex: none; }
+
+/* result panel */
+.result { scroll-margin-top: 4.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 1.4rem 1.5rem 1.2rem; position: sticky; top: 5rem; max-height: calc(100vh - 6.5rem); overflow: auto; }
+.result--idle { display: grid; place-items: center; text-align: center; min-height: 20rem; color: var(--muted); border-style: dashed; }
+.idle-icon { width: 64px; height: 64px; fill: none; stroke: var(--line-strong); stroke-width: 3; stroke-linecap: round; }
+.band--solid { --band: var(--ok); } .band--normal { --band: var(--accent); }
+.band--mixed, .band--risky { --band: var(--warn); } .band--scam { --band: var(--flag); }
+
+.summary { display: flex; gap: 1.3rem; align-items: center; }
+.gauge { position: relative; width: 120px; height: 120px; flex: none; }
+.gauge svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.gauge circle { fill: none; stroke-width: 9; }
+.gauge-track { stroke: var(--line); }
+.gauge-ticks { stroke: var(--surface); stroke-width: 10; stroke-dasharray: 1.5 31.17; opacity: .9; } /* 10 ticks: every 10 points */
+.gauge-fill { stroke: var(--band); stroke-linecap: butt; transition: stroke-dashoffset 900ms var(--ease); }
+.gauge-num { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-family: "IBM Plex Mono", monospace; }
+.gauge-num b { font-size: 36px; line-height: 1; color: var(--band); font-variant-numeric: tabular-nums; }
+.gauge-num span { font-size: 13px; color: var(--muted); }
+.band-pill { display: inline-block; font-size: 13px; font-weight: 600; color: var(--band); border: 1px solid var(--band); border-radius: 3px; padding: 0 .45rem; margin-bottom: .3rem; }
+.verdict { font-weight: 600; font-size: 19px; margin: 0; line-height: 1.35; }
+.verdict--short { font-weight: 500; font-size: 17px; max-width: 28rem; }
+.meta { margin: .3rem 0 0; color: var(--muted); font-size: 14px; }
+
+/* tally: one bar split by status, shows the mix at a glance */
+.tally { display: flex; gap: 2px; height: 6px; margin: 1.2rem 0 .3rem; }
+.tally-seg { border-radius: 1px; transform-origin: left; }
+.tally--flag { background: var(--flag); } .tally--warn { background: var(--warn); } .tally--info { background: var(--info); }
+.tally--ok { background: var(--ok); } .tally--skipped { background: var(--line-strong); }
+
+.group { margin-top: 1.25rem; }
+.group h2 { font-size: 15px; margin: 0 0 .55rem; color: var(--muted); display: flex; align-items: center; gap: .45rem; }
+.count { font: 500 12px "IBM Plex Mono", monospace; border: 1px solid var(--line-strong); border-radius: 3px; padding: 0 .35rem; }
+.group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+
+/* one check: a rail on the left that draws down, an icon that draws itself, text that stays put */
+.check { position: relative; display: grid; grid-template-columns: 22px 1fr; gap: .65rem; padding: .55rem .8rem .55rem .9rem; background: var(--bg); border-radius: 0 3px 3px 0; --c: var(--line-strong); }
+.check::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); transform-origin: top; transform: scaleY(0); transition: transform 380ms var(--ease); }
+.check.is-done::before { transform: scaleY(1); }
+.check-icon { width: 22px; height: 22px; margin-top: .1rem; fill: none; stroke: var(--c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.check-icon * { stroke-dasharray: 64; stroke-dashoffset: 64; transition: stroke-dashoffset 420ms var(--ease); }
+.check-icon circle { stroke-opacity: .45; }
+.check.is-done .check-icon * { stroke-dashoffset: 0; }
+.check-icon path { transition-delay: 160ms; }
+.check p { margin: .15rem 0 0; font-size: 15px; }
+.check-head { display: flex; justify-content: space-between; gap: 1rem; }
+.pts { font: 500 13px "IBM Plex Mono", monospace; color: var(--c); white-space: nowrap; }
+.evidence { color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
+.check--flag { --c: var(--flag); background: var(--flag-soft); } .check--flag strong { color: var(--flag); }
+.check--warn { --c: var(--warn); background: var(--warn-soft); }
+.check--info { --c: var(--info); background: var(--info-soft); }
+.check--ok { --c: var(--ok); }
+.check--skipped { --c: var(--skip); color: var(--muted); }
+.check--skipped::before { background: repeating-linear-gradient(var(--c) 0 4px, transparent 4px 8px); }
+.check--ok .pts, .check--skipped .pts { color: var(--muted); }
+
+.how { margin-top: 1.3rem; font-size: 15px; color: var(--muted); border-top: 1px solid var(--line); padding-top: .8rem; }
+.how summary { cursor: pointer; }
+.how p { margin: .4rem 0 0; }
+
+.foot { text-align: center; color: var(--muted); font-size: 14px; padding: 1rem 1.5rem 1.5rem; }
+
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: 1fr; padding: 1rem; gap: 1.2rem; }
+  textarea { min-height: 12rem; }
+  .top { padding: .75rem 1rem; }
+  .result { position: static; max-height: none; padding: 1.1rem 1rem; }
+  .result--idle { min-height: 9rem; }
+  .gauge { width: 96px; height: 96px; }
+  .gauge-num b { font-size: 29px; }
+  .summary { gap: 1rem; }
+  .verdict { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { transition: none !important; animation: none !important; }
+}
