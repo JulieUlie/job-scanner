@@ -28,9 +28,10 @@ No AI, no server, no storage. The rules run in your browser (`site/scanner.js`);
 
 ## Tests
 
-20 Playwright tests:
+33 Playwright tests:
 
 - **Rules** (`tests/rules.spec.ts`): the score ranges for normal ads, fair and lowball freelance posts and scams; one red flag capping the score; "a good salary package" without a number not counting as pay; every skipped check giving a reason in both languages.
+- **Screen formats** (`tests/formats/`): 13 common phones, tablets and desktop screens; the empty page, a scanned ad and the Dutch result never scroll sideways, cut off headings or buttons, or have tap targets under 24 px.
 - **UI** (`tests/ui.spec.ts`, Chromium and a Pixel 7): scanning the examples, skipped checks shown with their reason, the Dutch switch, no network requests while scanning, reduced motion showing the result at once, no sideways scrolling on a phone.
 
 ## Run locally
@@ -60,4 +61,4 @@ Static assets on Cloudflare Workers: `npx wrangler deploy`.
 
 ## Changelog
 
-- **v1** (18 Dec 2026): first release. 16 checks, realistic scoring, EN/NL, animated score gauge and check icons (off with reduced motion).
+- **v1** (18 Dec 2026): first release, with 13 screen-format tests added the same day. 16 checks, realistic scoring, EN/NL, animated score gauge and check icons (off with reduced motion).
