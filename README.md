@@ -26,6 +26,10 @@ Every ad starts at 80. Good signs add a little, warnings take points off, one re
 
 No AI, no server, no storage. The rules run in your browser (`site/scanner.js`); the page only loads its own files and web fonts. A test watches every request to keep it that way.
 
+## Performance (22 Dec 2026)
+
+The JavaScript modules are preloaded side by side instead of being discovered one after the other, and the connection to the font server is opened early.
+
 ## Tests
 
 33 Playwright tests:
