@@ -1,13 +1,21 @@
 {
   "name": "job-scanner",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Paste a job ad, see the red flags. Rules-based, runs in the browser.",
+  "description": "Paste a job ad, see the red flags. Rules-based, runs in the browser. With a private job inbox behind a login.",
   "scripts": {
-    "serve": "node scripts/serve.mjs",
+    "dev": "wrangler dev --port 8140 --ip 127.0.0.1",
     "test": "playwright test",
-    "deploy": "wrangler deploy"
+    "test:inbox": "playwright test --project=inbox",
+    "deploy": "wrangler deploy",
+    "pull": "node scripts/inbox.mjs pull",
+    "push": "node scripts/inbox.mjs push",
+    "status": "node scripts/inbox.mjs status"
   },
-  "devDependencies": { "@playwright/test": "1.65.1", "wrangler": "4.169.1" }
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.65.1",
+    "wrangler": "4.169.1"
+  }
 }

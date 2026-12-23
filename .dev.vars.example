@@ -1,0 +1,4 @@
+# copy to .dev.vars for local runs (never commit .dev.vars)
+APP_PASSWORD=pick-a-local-password
+# FREELANCER_TOKEN=   (Freelancer.com > Settings > API / OAuth personal token)
+# GITHUB_TOKEN=       (optional, raises GitHub search rate limits; no scopes needed)

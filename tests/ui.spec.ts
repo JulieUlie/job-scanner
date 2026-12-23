@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
 test('scan a pasted scam and see the red flags @mobile', async ({ page }) => {
   await page.goto('/?lang=en');
@@ -64,3 +65,25 @@ test('every check ends up drawn after the animation', async ({ page }) => {
   await page.getByRole('button', { name: 'Fair freelance job' }).click();
   await expect(page.locator('.check:not(.is-done)')).toHaveCount(0);
 });
+
+test('HTML in a pasted ad is shown as text, never run', async ({ page }) => {
+  await page.goto('/?lang=en');
+  await page.locator('#ad').fill('<img src=x onerror="window.hacked=1"> Work from home! Pay a registration fee of <b>$50</b><script>window.hacked=1</script> before you start. You will process orders for our customers every day from your own computer, no experience needed, and earn a lot. Contact us on WhatsApp or Telegram today.');
+  await page.getByRole('button', { name: 'Scan', exact: true }).click();
+  await expect(page.locator('.gauge')).toBeVisible();
+  await expect(page.locator('main img[src="x"]')).toHaveCount(0);
+  expect(await page.evaluate(() => (window as any).hacked)).toBeUndefined();
+});
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`no WCAG A/AA problems, empty and with a result (${colorScheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    const problems = async () => (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze())
+      .violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ') + ' ' + (n.any[0]?.message ?? '')).join(' | ')}`);
+    await page.goto('/?lang=en');
+    expect(await problems(), 'empty page').toEqual([]);
+    await page.getByRole('button', { name: 'Scam' }).click();
+    await expect(page.locator('.gauge')).toBeVisible();
+    expect(await problems(), 'result').toEqual([]);
+  });
+}

@@ -1,6 +1,6 @@
 name: tests
 
-# Every push runs the whole suite: the scoring rules, then the page in desktop Chrome and on a Pixel 7, served locally.
+# Every push runs the whole suite against a local copy (wrangler dev): rules, scanner page, inbox, screen formats.
 on:
   push:
   pull_request:
@@ -26,7 +26,7 @@ jobs:
       - name: Install Playwright's Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Playwright (rules, Chromium, mobile)
+      - name: Playwright (rules, UI, inbox, screens)
         run: npm test
 
       - name: Keep the report

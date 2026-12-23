@@ -1,6 +1,18 @@
-// Static site, no server code: everything runs in the visitor's browser.
+// The scanner (site/) is static and runs in the visitor's browser. The Worker only answers /api/*, for the
+// private inbox at /inbox/ (password login, jobs in a SQLite Durable Object).
 {
   "name": "job-scanner",
+  "main": "src/worker.js",
   "compatibility_date": "2026-10-01",
-  "assets": { "directory": "./site", "html_handling": "auto-trailing-slash" }
+  "assets": { "directory": "./site", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "run_worker_first": ["/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
+  // fetch new Freelancer.com jobs and GitHub bounties every 3 hours
+  "triggers": { "crons": ["0 */3 * * *"] },
+  "vars": {
+    "FREELANCER_QUERY": "playwright testing automation",
+    "BOUNTY_QUERY": "commenter:app/algora-pbc is:issue is:open no:assignee"
+  },
+  // secrets (wrangler secret put …): APP_PASSWORD (required for the inbox), FREELANCER_TOKEN, GITHUB_TOKEN (optional)
+  "observability": { "enabled": true }
 }

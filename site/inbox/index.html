@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Inbox · Job scanner</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <section id="login" class="login" hidden>
+    <form id="login-form" class="login-card">
+      <h1 class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3"/><path d="M7 17h5l2 3h4l2-3h5"/><path d="M7 17l2.5-8h13L25 17v6H7z"/></svg><span>Job inbox</span></h1>
+      <p class="login-sub">Your freelance job inbox</p>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button class="btn" type="submit">Log in</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <header class="top">
+      <h1 class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3"/><path d="M7 17h5l2 3h4l2-3h5"/><path d="M7 17l2.5-8h13L25 17v6H7z"/></svg><span>Job inbox</span></h1>
+      <div class="stats" id="stats" aria-label="Totals"></div>
+      <div class="actions">
+        <button class="btn btn--line" id="sync" type="button"><svg class="sync-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.8-4.3"/><path d="M16 3.5v3.2h-3.2"/></svg><span>Fetch jobs</span></button>
+        <button class="btn" id="add" type="button">Paste a job</button>
+        <button class="link" id="logout" type="button">Log out</button>
+      </div>
+    </header>
+    <div id="flash" class="flash" role="status" hidden><span class="flash-text"></span><span class="flash-timer" aria-hidden="true"></span></div>
+
+    <main class="layout">
+      <aside class="list-pane">
+        <nav class="tabs" id="tabs" aria-label="Status"></nav>
+        <input class="search" id="search" type="search" placeholder="Search jobs" aria-label="Search jobs">
+        <form class="bulk" id="bulk-skip"><label for="below">Skip scored jobs under</label><input id="below" name="below" type="number" min="1" max="100" value="40"><button class="btn btn--line btn--small">Skip</button></form>
+        <ul class="jobs" id="jobs"></ul>
+      </aside>
+      <section class="detail" id="detail" aria-live="polite">
+        <div class="empty">
+          <h2>No job selected</h2>
+          <p>Paste a job post or fetch from Freelancer.com and GitHub bounties. Then say <strong>"run the job inbox"</strong> in Claude Code: it scores new jobs, drafts proposals for your shortlist and writes briefs for won jobs.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="add-dialog">
+    <form id="add-form" method="dialog">
+      <h2>Paste a job</h2>
+      <label>Title <input name="title" maxlength="200" placeholder="Optional: first line is used"></label>
+      <label>Link <input name="url" type="url" maxlength="500" placeholder="https://"></label>
+      <label>Budget <input name="budget" maxlength="80" placeholder="€300 fixed, $25–40/h…"></label>
+      <label>Job text <textarea name="description" rows="10" maxlength="20000" required></textarea></label>
+      <p class="error" id="add-error" role="alert"></p>
+      <div class="row-end">
+        <button class="btn btn--line" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn" value="save">Add to inbox</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="bid-dialog">
+    <form id="bid-form" method="dialog">
+      <h2>Place bid on Freelancer.com</h2>
+      <p>This sends your proposal through the official Freelancer.com API under your account. Check it first: it cannot be unsent from here.</p>
+      <div class="two">
+        <label>Amount <input name="amount" type="number" min="1" step="1" required></label>
+        <label>Days <input name="period" type="number" min="1" step="1" required></label>
+      </div>
+      <p class="error" id="bid-error" role="alert"></p>
+      <div class="row-end">
+        <button class="btn btn--line" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn" value="send">Place bid</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js?v=4" type="module"></script>
+</body>
+</html>
