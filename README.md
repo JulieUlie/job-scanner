@@ -4,7 +4,7 @@ Paste a job ad or freelance post and see the red flags before you apply: scams, 
 
 **Live:** https://job-scanner.julietous.workers.dev · part of [Julie's web apps](https://apps.julietous.workers.dev)
 
-![Job scanner](site/og-20261218.png)
+![Job scanner](site/og-20261226b.jpg)
 
 ## What it checks
 
