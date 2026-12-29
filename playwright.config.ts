@@ -14,8 +14,8 @@ export default defineConfig({
   use: { baseURL: BASE_URL, trace: 'retain-on-failure' },
   projects: [
     { name: 'rules', testMatch: /rules\.spec/ },
-    { name: 'chromium', testMatch: /tests[\\/]ui\.spec/, use: { ...devices['Desktop Chrome'] } },
-    { name: 'mobile', testMatch: /ui\.spec/, grep: /@mobile/, use: { ...devices['Pixel 7'] } },
+    { name: 'chromium', testMatch: /tests[\\/](page\.)?ui\.spec/, use: { ...devices['Desktop Chrome'] } },
+    { name: 'mobile', testMatch: /tests[\\/](page\.)?ui\.spec/, grep: /@mobile/, use: { ...devices['Pixel 7'] } },
     { name: 'inbox', testDir: './tests/inbox', use: { ...devices['Desktop Chrome'] } },
     // Screen formats: the most used phones, tablets and desktop screens (tests/formats/formats.ts), in Chromium.
     { name: 'formats', testDir: './tests/formats' },

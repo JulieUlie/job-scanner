@@ -5,13 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Inbox · Job scanner</title>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f2423" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-  <section id="login" class="login" hidden>
+  <noscript><p>The inbox needs JavaScript.</p></noscript>
+  <main id="login" class="login" hidden>
     <form id="login-form" class="login-card">
       <h1 class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3"/><path d="M7 17h5l2 3h4l2-3h5"/><path d="M7 17l2.5-8h13L25 17v6H7z"/></svg><span>Job inbox</span></h1>
       <p class="login-sub">Your freelance job inbox</p>
@@ -20,7 +24,7 @@
       <button class="btn" type="submit">Log in</button>
       <p id="login-error" class="error" role="alert"></p>
     </form>
-  </section>
+  </main>
 
   <div id="app" hidden>
     <header class="top">

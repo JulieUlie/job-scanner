@@ -2,14 +2,16 @@ import { scan } from "./scanner.js";
 import { EXAMPLES } from "./examples.js";
 
 const UI = {
-  en: { title: "Job scanner", lead: "Paste a job ad or freelance post. The scanner checks it for scams, unpaid test work and unclear terms, and says what to ask.", adLabel: "Job ad", scan: "Scan", clear: "Clear", try: "Try an example:", privacy: "Runs in your browser. Nothing you paste is sent or stored.", foot: "Rules-based check, not legal advice. It can't verify the company: look it up yourself.",
+  en: { title: "Job scanner", headline: "Spot the red flags before you apply", placeholder: "Paste the whole ad here, at least 25 words.", more: "More apps", lead: "Paste a job ad or freelance post. The scanner checks it for scams, unpaid test work and unclear terms, and says what to ask.", adLabel: "Job ad", scan: "Scan", clear: "Clear", try: "Try an example:", privacy: "Runs in your browser. Nothing you paste is sent or stored.", foot: "Rules-based check, not legal advice. It can't verify the company: look it up yourself.",
     flag: "Red flags", warn: "Warnings", info: "Worth asking", ok: "Good signs", skipped: "Skipped checks", score: "Score", job: "Job ad", freelance: "Freelance post", words: "words", checks: "checks",
     band: { solid: "Solid", normal: "Normal", mixed: "Mixed", risky: "Risky", scam: "Scam risk" },
-    how: "How the score works", howText: "Every ad starts at 80. Good signs add a little, warnings take points off, and one red flag caps the score at 42 (two or more at 22). The score never goes above 96: text alone can't prove a company is real.", pts: "pts", empty: "Paste an ad first.", idle: "Paste an ad and press Scan. The result appears here." },
-  nl: { title: "Vacaturescanner", lead: "Plak een vacature of freelance-opdracht. De scanner zoekt naar oplichting, onbetaald testwerk en onduidelijke voorwaarden, en zegt wat je moet vragen.", adLabel: "Vacature", scan: "Scannen", clear: "Wissen", try: "Probeer een voorbeeld:", privacy: "Draait in je browser. Niets wat je plakt wordt verstuurd of bewaard.", foot: "Controle op basis van regels, geen juridisch advies. Het bedrijf zelf controleert de scanner niet: zoek het zelf op.",
+    how: "How the score works", howText: "Every ad starts at 80. Good signs add a little, warnings take points off, and one red flag caps the score at 42 (two or more at 22). The score never goes above 96: text alone can't prove a company is real.", pts: "pts", empty: "Paste an ad first.", idle: "Paste an ad and press Scan. The result appears here.",
+    exTitle: "Example: a scam ad after the scan", exHead: "HOME JOB!!", exPay: "$900 A WEEK", exIntro: "No experience needed, start today.", exFeeA: "Pay a $45", exFee: "registration fee.", exChatA: "Message us", exChat: "on Telegram.", exBank: "Send your bank details", exBankB: "and we get you started. Only 5 spots left!", exBand: "Scam risk", exVerdict: "Likely a scam or a bad deal. Don't send money or personal data." },
+  nl: { title: "Vacaturescanner", headline: "Herken de alarmsignalen voor je solliciteert", placeholder: "Plak hier de hele advertentie, minstens 25 woorden.", more: "Meer apps", lead: "Plak een vacature of freelance-opdracht. De scanner zoekt naar oplichting, onbetaald testwerk en onduidelijke voorwaarden, en zegt wat je moet vragen.", adLabel: "Vacature", scan: "Scannen", clear: "Wissen", try: "Probeer een voorbeeld:", privacy: "Draait in je browser. Niets wat je plakt wordt verstuurd of bewaard.", foot: "Controle op basis van regels, geen juridisch advies. Het bedrijf zelf controleert de scanner niet: zoek het zelf op.",
     flag: "Alarmsignalen", warn: "Waarschuwingen", info: "Goed om te vragen", ok: "Goede punten", skipped: "Overgeslagen controles", score: "Score", job: "Vacature", freelance: "Freelance-opdracht", words: "woorden", checks: "controles",
     band: { solid: "Degelijk", normal: "Gewoon", mixed: "Gemengd", risky: "Riskant", scam: "Oplichtingsrisico" },
-    how: "Hoe de score werkt", howText: "Elke advertentie start op 80. Goede punten tellen een beetje bij, waarschuwingen trekken punten af, en één alarmsignaal begrenst de score op 42 (twee of meer op 22). De score gaat nooit boven 96: tekst alleen bewijst niet dat een bedrijf echt bestaat.", pts: "ptn", empty: "Plak eerst een advertentie.", idle: "Plak een advertentie en druk op Scannen. Het resultaat verschijnt hier." },
+    how: "Hoe de score werkt", howText: "Elke advertentie start op 80. Goede punten tellen een beetje bij, waarschuwingen trekken punten af, en één alarmsignaal begrenst de score op 42 (twee of meer op 22). De score gaat nooit boven 96: tekst alleen bewijst niet dat een bedrijf echt bestaat.", pts: "ptn", empty: "Plak eerst een advertentie.", idle: "Plak een advertentie en druk op Scannen. Het resultaat verschijnt hier.",
+    exTitle: "Voorbeeld: een nepvacature na de scan", exHead: "THUISWERK!!", exPay: "€900 PER WEEK", exIntro: "Geen ervaring nodig, start vandaag.", exFeeA: "Betaal €45", exFee: "inschrijvingsgeld.", exChatA: "Contacteer ons", exChat: "via Telegram.", exBank: "Stuur je bankgegevens", exBankB: "en we helpen je op weg. Nog maar 5 plaatsen!", exBand: "Oplichtingsrisico", exVerdict: "Waarschijnlijk oplichting of een slechte deal. Stuur geen geld of persoonsgegevens." },
 };
 const ORDER = ["flag", "warn", "info", "ok", "skipped"];
 // one small drawn icon per status; the paths are stroked so they can draw themselves in
@@ -31,21 +33,25 @@ function applyLang() {
   document.documentElement.lang = lang;
   document.title = UI[lang].title;
   for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = UI[lang][el.dataset.i18n];
+  for (const el of document.querySelectorAll("[data-i18n-placeholder]")) el.placeholder = UI[lang][el.dataset.i18nPlaceholder];
   for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
   $("#example-buttons").innerHTML = Object.entries(EXAMPLES).map(([k, v]) => `<button type="button" class="chip" data-example="${k}">${esc(v.label[lang])}</button>`).join("");
   if (last) render(last, false); else idle();
 }
 
+// no result yet: the panel is empty and the example ad below it shows what a scan finds
 function idle() {
   const el = $("#result");
-  el.className = "result result--idle";
-  el.innerHTML = `<svg class="idle-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="28" r="16"/><path d="M40 40l12 12"/><path d="M21 24h14M21 30h10"/></svg><p>${UI[lang].idle}</p>`;
+  el.className = "result result--empty";
+  el.innerHTML = "";
+  $("#example").hidden = false;
 }
 
 function message(text) {
   const el = $("#result");
-  el.className = "result result--idle";
+  el.className = "result result--message";
   el.innerHTML = `<p class="verdict verdict--short">${esc(text)}</p>`;
+  $("#example").hidden = false;
 }
 
 function render(r, animate = true) {
@@ -54,6 +60,7 @@ function render(r, animate = true) {
   if (r.score === null) return message(r.verdict[lang]);
   const motion = animate && !calm();
   const groups = ORDER.map((s) => [s, r.checks.filter((c) => c.status === s)]).filter(([, l]) => l.length);
+  $("#example").hidden = true;
   el.className = `result band--${r.band}${motion ? " is-scanning" : ""}`;
   el.innerHTML = `
     <div class="summary">

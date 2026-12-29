@@ -58,3 +58,17 @@ test('the inbox asks search engines to stay away', async ({ page }) => {
   await page.goto('/inbox/');
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
 });
+
+for (const scheme of ['light', 'dark'] as const) {
+  test(`login and inbox pass axe's best-practice rules (${scheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+    const scan = async () => (await new AxeBuilder({ page }).withTags(['best-practice']).analyze())
+      .violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).join(' | ')}`);
+    await page.goto('/inbox/');
+    await expect(page.getByLabel('Password')).toBeVisible();
+    expect(await scan(), 'login').toEqual([]);
+    await login(page);
+    await expect(page.locator('#app')).toBeVisible();
+    expect(await scan(), 'inbox').toEqual([]);
+  });
+}

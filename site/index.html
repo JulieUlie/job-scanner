@@ -5,25 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Job scanner</title>
   <meta name="description" content="Paste a job ad or freelance post and get an honest check for scams, unpaid test work and unclear terms. Runs in your browser, nothing is sent.">
+  <link rel="canonical" href="https://job-scanner.julietous.workers.dev/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f2423" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Job scanner">
   <meta property="og:image" content="https://job-scanner.julietous.workers.dev/og-20261226b.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Job scanner: spot the red flags before you apply. A job ad with three lines marked by red flags.">
   <meta property="og:url" content="https://job-scanner.julietous.workers.dev/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://job-scanner.julietous.workers.dev/og-20261226b.jpg">
   <meta property="og:description" content="Paste a job ad, see the red flags. Runs in your browser, nothing is sent.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
-<link rel="modulepreload" href="scanner.js">
-<link rel="modulepreload" href="examples.js">
+  <link rel="modulepreload" href="scanner.js">
+  <link rel="modulepreload" href="examples.js">
 </head>
 <body>
   <header class="top">
-    <h1 class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3"/><circle cx="14" cy="14" r="7"/><path d="M19 19l6 6"/></svg><span data-i18n="title">Job scanner</span></h1>
+    <p class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3"/><circle cx="14" cy="14" r="7"/><path d="M19 19l6 6"/></svg><span data-i18n="title">Job scanner</span></p>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="nl" aria-pressed="false">NL</button>
@@ -32,21 +37,45 @@
 
   <main class="wrap">
     <section class="input">
+      <h1 data-i18n="headline">Spot the red flags before you apply</h1>
       <p class="lead" data-i18n="lead">Paste a job ad or freelance post. The scanner checks it for scams, unpaid test work and unclear terms, and says what to ask.</p>
       <label for="ad" class="label" data-i18n="adLabel">Job ad</label>
-      <div class="field"><textarea id="ad" rows="14" spellcheck="false"></textarea><span class="read-line" aria-hidden="true"></span><span class="wordcount" id="wordcount" aria-hidden="true"></span></div>
+      <div class="field"><textarea id="ad" rows="10" spellcheck="false" placeholder="Paste the whole ad here, at least 25 words." data-i18n-placeholder="placeholder"></textarea><span class="read-line" aria-hidden="true"></span><span class="wordcount" id="wordcount" aria-hidden="true"></span></div>
       <div class="row">
         <button class="btn" id="scan" type="button" data-i18n="scan">Scan</button>
         <button class="btn btn--line" id="clear" type="button" data-i18n="clear">Clear</button>
         <span class="examples"><span data-i18n="try">Try an example:</span> <span id="example-buttons"></span></span>
       </div>
+      <noscript><p class="noscript">The scanner runs in your browser and needs JavaScript. Turn it on to scan an ad.</p></noscript>
       <p class="privacy" data-i18n="privacy">Runs in your browser. Nothing you paste is sent or stored.</p>
     </section>
 
-    <section class="result result--idle" id="result" aria-live="polite"></section>
+    <div class="out">
+      <section class="result result--empty" id="result" aria-live="polite"></section>
+
+      <!-- Shown until there is a result. The marks and the score are what scanner.js gives for this text (tests/ui.spec.ts checks it). -->
+      <section class="example" id="example" aria-labelledby="example-title">
+        <h2 id="example-title" data-i18n="exTitle">Example: a scam ad after the scan</h2>
+        <div class="ex-paper" id="example-ad">
+          <p class="ex-head"><span data-i18n="exHead">HOME JOB!!</span> <span data-i18n="exPay">$900 A WEEK</span></p>
+          <p data-i18n="exIntro">No experience needed, start today.</p>
+          <p><span data-i18n="exFeeA">Pay a $45</span> <span class="ex-hit"><mark data-i18n="exFee">registration fee.</mark><svg class="ex-flag" viewBox="0 0 46 50" aria-hidden="true"><path class="ex-pole" d="M5 3v45"/><path class="ex-cloth" d="M7 4c12-5 18 6 36 0-5 8-5 13 0 21-18 6-24-5-36 0z"/></svg></span></p>
+          <p><span data-i18n="exChatA">Message us</span> <span class="ex-hit"><mark data-i18n="exChat">on Telegram.</mark><svg class="ex-flag" viewBox="0 0 46 50" aria-hidden="true"><path class="ex-pole" d="M5 3v45"/><path class="ex-cloth" d="M7 4c12-5 18 6 36 0-5 8-5 13 0 21-18 6-24-5-36 0z"/></svg></span></p>
+          <p><span class="ex-hit"><mark data-i18n="exBank">Send your bank details</mark><svg class="ex-flag" viewBox="0 0 46 50" aria-hidden="true"><path class="ex-pole" d="M5 3v45"/><path class="ex-cloth" d="M7 4c12-5 18 6 36 0-5 8-5 13 0 21-18 6-24-5-36 0z"/></svg></span> <span data-i18n="exBankB">and we get you started. Only 5 spots left!</span></p>
+        </div>
+        <div class="ex-result">
+          <p class="ex-score"><b>3</b> <span>/ 100</span></p>
+          <div>
+            <p class="ex-band" data-i18n="exBand">Scam risk</p>
+            <p class="ex-verdict" data-i18n="exVerdict">Likely a scam or a bad deal. Don't send money or personal data.</p>
+          </div>
+        </div>
+        <p class="ex-note" data-i18n="idle">Paste an ad and press Scan. The result appears here.</p>
+      </section>
+    </div>
   </main>
 
-  <footer class="foot"><span data-i18n="foot">Rules-based check, not legal advice. It can't verify the company: look it up yourself.</span></footer>
+  <footer class="foot"><span data-i18n="foot">Rules-based check, not legal advice. It can't verify the company: look it up yourself.</span> <a href="https://apps.julietous.workers.dev/" data-i18n="more">More apps</a></footer>
   <script type="module" src="app.js"></script>
 </body>
 </html>

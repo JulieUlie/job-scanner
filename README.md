@@ -34,13 +34,18 @@ The scanner uses no AI, no server and no storage. The rules run in your browser 
 
 The JavaScript modules are preloaded side by side instead of being discovered one after the other, and the connection to the font server is opened early.
 
+## What changed in v3 (29 Dec 2026)
+
+The first screen has a headline and shows an example: a scam ad on paper with its three red flags marked and the score it gets. It makes way for the result as soon as you scan, and it comes back when you clear. Unknown addresses get their own page, and the footer links to my other apps. The rules and the score did not change.
+
 ## Tests
 
-69 Playwright tests, run on every push by GitHub Actions:
+86 Playwright tests, run on every push by GitHub Actions:
 
 - **Rules** (`tests/rules.spec.ts`): the score ranges for normal ads, fair and lowball freelance posts and scams; one red flag capping the score; "a good salary package" without a number not counting as pay; every skipped check giving a reason in both languages.
 - **Screen formats** (`tests/formats/`): 13 common phones, tablets and desktop screens; the empty page, a scanned ad, the Dutch result and the inbox never scroll sideways, cut off headings or buttons, or have tap targets under 24 px.
 - **UI** (`tests/ui.spec.ts`, Chromium and a Pixel 7): scanning the examples, skipped checks shown with their reason, the Dutch switch, no network requests while scanning, reduced motion showing the result at once, no sideways scrolling on a phone, HTML in a pasted ad shown as text and never run, and axe accessibility scans in light and dark.
+- **Page** (`tests/page.ui.spec.ts`): the example on the first screen marks exactly what the scanner finds in that ad and shows its real score, in both languages; share and icon tags, the 404 page, security headers, the link to the other apps, and axe with its best-practice rules.
 - **Inbox** (`tests/inbox/`): login and logout, refused passwords and cross-origin writes, validation, duplicates, bulk skip with reasons, the path from pasted job to shortlist and proposal checks, the scanner findings on a job, and axe scans in light and dark. The tests use a store of their own, never the real one.
 
 ## Run locally
@@ -59,6 +64,8 @@ site/scanner.js     the rules and the score (pure functions, also used by the te
 site/examples.js    made-up example ads (no real companies)
 site/app.js         UI: gauge, checks, EN/NL switch
 site/style.css
+site/404.html       page for unknown addresses
+site/_headers       security headers
 tests/              Playwright tests
 site/inbox/         the private inbox page
 src/worker.js       the inbox API (login, jobs, job sources) and its storage
@@ -72,5 +79,6 @@ wrangler.jsonc      Cloudflare Worker config
 
 ## Changelog
 
+- **v3** (29 Dec 2026): a headline and a marked example ad on the first screen, an own 404 page, and page tests. 86 tests.
 - **v2** (23 Dec 2026): the private freelance inbox moved into this app at `/inbox/`, and runs the scanner rules on every job. Accessibility tests for the scanner. 69 tests.
 - **v1** (18 Dec 2026): first release, with 13 screen-format tests added the same day. 16 checks, realistic scoring, EN/NL, animated score gauge and check icons (off with reduced motion).
